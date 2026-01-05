@@ -1,0 +1,14 @@
+# Core Dependencies (None - Pure Python stdlib!)
+# This project requires NO external dependencies to run.
+# Python 3.7+ includes everything needed.
+
+# Optional Dependencies (for enhanced features)
+# Uncomment and install if you want better QR code display:
+# qrcode[pil]>=7.0.0
+
+# Development Dependencies (for contributors)
+# Uncomment if you're contributing to the project:
+# pytest>=7.0.0
+# black>=22.0.0
+# flake8>=4.0.0
+# mypy>=0.950
