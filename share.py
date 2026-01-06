@@ -120,12 +120,20 @@ class FileShareHandler(BaseHTTPRequestHandler):
     share_directory = DEFAULT_DIR
     password_hash = None  # SHA-256 hash of password if auth enabled
     session_tokens = set()  # Active session tokens for authenticated users
-    
+
     # Suppress default logging to stderr for cleaner output
     def log_message(self, format, *args):
         """Minimal logging - just show what's being accessed."""
         # Simple one-line log: IP - request
         print(f"{Colors.BLUE}{self.address_string()}{Colors.END} {args[0]}", flush=True)
+
+    def handle(self):
+        """Override handle to suppress connection errors."""
+        try:
+            super().handle()
+        except (ConnectionResetError, BrokenPipeError):
+            # Client disconnected - this is normal, don't log it
+            pass
 
     def _check_auth(self):
         """Check if user is authenticated (if password protection is enabled)."""
